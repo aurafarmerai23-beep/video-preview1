@@ -13,9 +13,14 @@ const html = `<!DOCTYPE html>
   <!-- Direct Stream Link for Inline Playback -->
   <meta name="twitter:player:stream" content="https://i.imgur.com/fG0NmM4.mp4">
   
-  <!-- Dimensions (Optional but good for stability) -->
+  <!-- Dimensions -->
   <meta name="twitter:player:width" content="1280">
   <meta name="twitter:player:height" content="720">
+
+  <!-- REQUIRED TAGS TO FIX VALIDATOR ERRORS -->
+  <meta name="twitter:title" content="Video">
+  <meta name="twitter:description" content="Watch now">
+  <meta property="og:title" content="Video">
 
   <!-- Instant Redirect Script -->
   <script>
