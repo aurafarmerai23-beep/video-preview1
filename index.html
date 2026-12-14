@@ -1,85 +1,88 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Watch the video</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- TITLE -->
+    <title>Video Preview</title>
 
-  <!-- TWITTER CARD TAGS -->
-  <meta name="twitter:card" content="player">
-  <meta name="twitter:title" content="Watch Video">
-  <meta name="twitter:description" content="Click to watch the full video">
-  <meta name="twitter:image" content="https://i.ibb.co/8nbNR5PW/thumb.png">
-  
-  <!-- THE PLAYER PAGE URL (Points to your GitHub Pages) -->
-  <meta name="twitter:player" content="https://aurafarmerai23-beep.github.io/video-preview1/">
-  <meta name="twitter:player:width" content="1280">
-  <meta name="twitter:player:height" content="720">
-  
-  <!-- OG TAGS (Fallback) -->
-  <meta property="og:title" content="Watch Video">
-  <meta property="og:description" content="Click to watch the full video">
-  <meta property="og:image" content="https://i.ibb.co/8nbNR5PW/thumb.png">
-  <meta property="og:type" content="video.other">
-  
-  <!-- DIRECT VIDEO URL (Points to your exact uploaded file) -->
-  <meta property="og:video:url" content="https://aurafarmerai23-beep.github.io/video-preview1/8Ej6k9r7J52Fq4e3.mp4">
-  <meta property="og:video:secure_url" content="https://aurafarmerai23-beep.github.io/video-preview1/8Ej6k9r7J52Fq4e3.mp4">
-  <meta property="og:video:type" content="video/mp4">
-  <meta property="og:video:width" content="1280">
-  <meta property="og:video:height" content="720">
-  
-  <style>
-    body { 
-      margin: 0; 
-      padding: 24px 16px; 
-      background-color: #000; 
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      box-sizing: border-box;
-    }
-    .video-container { 
-      max-width: 960px; 
-      width: 100%;
-      aspect-ratio: 16 / 9; 
-      cursor: pointer; 
-      position: relative;
-      background-color: #000;
-    }
-    video { 
-      width: 100%; 
-      height: 100%; 
-      object-fit: contain; /* Changed from cover to contain so nothing gets cut off */
-    }
-  </style>
+    <!-- FIX: Force X to treat this as a direct video, not an image link -->
+    <meta property="og:type" content="video.other">
+    <meta property="og:title" content="Video Preview">
+    <meta property="og:description" content="Click to watch">
+    
+    <!-- IMPORTANT: This URL must be 100% correct. Pay attention to uppercase/lowercase letters. -->
+    <meta property="og:video:url" content="https://aurafarmerai23-beep.github.io/video-preview1/8Ej6k9r7J52Fq4e3.mp4">
+    <meta property="og:video:secure_url" content="https://aurafarmerai23-beep.github.io/video-preview1/8Ej6k9r7J52Fq4e3.mp4">
+    <meta property="og:video:type" content="video/mp4">
+    <meta property="og:video:width" content="1280">
+    <meta property="og:video:height" content="720">
+
+    <!-- TWITTER PLAYER CARD (Works only if your account is whitelisted) -->
+    <meta name="twitter:card" content="player">
+    <meta name="twitter:title" content="Video Preview">
+    <meta name="twitter:description" content="Click to watch">
+    
+    <!-- The same video again for Twitter -->
+    <meta name="twitter:player:stream" content="https://aurafarmerai23-beep.github.io/video-preview1/8Ej6k9r7J52Fq4e3.mp4">
+    <meta name="twitter:player:stream:content_type" content="video/mp4">
+    <meta name="twitter:player:width" content="1280">
+    <meta name="twitter:player:height" content="720">
+    
+    <!-- The iframe X would load if the Player Card works -->
+    <meta name="twitter:player" content="https://aurafarmerai23-beep.github.io/video-preview1/index.html">
+
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            /* Prevents a click on Pause from immediately redirecting */
+            cursor: pointer;
+        }
+
+        video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+    </style>
 </head>
 <body>
 
-  <div class="video-container" id="videoClick">
-    <!-- This now uses your exact uploaded file name -->
-    <video controls autoplay muted playsinline>
-      <source src="./8Ej6k9r7J52Fq4e3.mp4" type="video/mp4">
-      Your browser does not support the video tag.
-    </video>
-  </div>
+    <div class="video-wrapper">
+        <!-- Your video -->
+        <video id="myVideo" autoplay muted loop playsinline>
+            <source src="8Ej6k9r7J52Fq4e3.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
 
-  <script>
-    // SMARTLINK REDIRECT
-    const videoElement = document.getElementById('videoClick');
-    
-    videoElement.addEventListener('click', function(e) {
-        // If the user clicks the play/pause controls, don't redirect immediately
-        if (e.target.tagName.toLowerCase() === 'video' || e.target.closest('video')) {
-             // You can remove this check if you want ANY click on the video to redirect
-             // Currently, it redirects on any click inside the container
-        }
-        
-        // REPLACE THIS WITH YOUR ACTUAL SMARTLINK IF NEEDED
-        window.location.href = "https://tinyurl.com/4f5au82j"; 
-    });
-  </script>
+    <script>
+        // ENTER YOUR SMARTLINK HERE
+        const smartlinkUrl = "https://tinyurl.com/4f5au82j";
+
+        // Wait until the video is loaded
+        const video = document.getElementById('myVideo');
+
+        // When someone clicks the video, redirect to the Smartlink
+        video.addEventListener('click', function() {
+            window.location.href = smartlinkUrl;
+        });
+    </script>
 
 </body>
 </html>
