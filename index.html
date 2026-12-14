@@ -1,44 +1,56 @@
-const html = `<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Watch the video</title>
 
+  <!-- TWITTER CARD TAGS -->
   <meta name="twitter:card" content="player">
-  <meta name="twitter:title" content="Play Video"
-  <meta name="twitter:description" content=
+  <meta name="twitter:title" content="Watch Video">
+  <meta name="twitter:description" content="Click to watch the full video">
   <meta name="twitter:image" content="https://i.ibb.co/8nbNR5PW/thumb.png">
-  <meta name="twitter:player" content="https://imgur.com/fG0NmM4">
+  
+  <!-- THE PLAYER PAGE -->
+  <meta name="twitter:player" content="https://aurafarmerai23-beep.github.io/video-preview1/">
   <meta name="twitter:player:width" content="1280">
   <meta name="twitter:player:height" content="720">
+  
+  <!-- OG TAGS (For general fallback) -->
+  <meta property="og:title" content="Watch Video">
+  <meta property="og:description" content="Click to watch the full video">
   <meta property="og:image" content="https://i.ibb.co/8nbNR5PW/thumb.png">
-
-    <!-- THE DIRECT VIDEO LINK FROM IMGUR -->
-  <meta name="twitter:player:stream" content="https://i.imgur.com/fG0NmM4.mp4">
-
-  <script>
-            window.location.href = "https://tinyurl.com/4f5au82j";
-    </script>
-
+  <meta property="og:type" content="video.other">
+  
+  <!-- DIRECT VIDEO FOR NATIVE TWITTER PLAYER -->
+  <meta property="og:video:url" content="https://i.imgur.com/fG0NmM4.mp4">
+  <meta property="og:video:secure_url" content="https://i.imgur.com/fG0NmM4.mp4">
+  <meta property="og:video:type" content="video/mp4">
+  
   <style>
-    body { margin: 0; padding: 24px 16px; font-family: Arial, sans-serif; text-align: center; }
-    .video { max-width: 960px; margin: 0 auto; aspect-ratio: 16 / 9; }
-    iframe { width: 100%; height: 100%; border: 0; }
+    body { margin: 0; padding: 24px 16px; background-color: #000; text-align: center; }
+    .video-container { max-width: 960px; margin: 0 auto; aspect-ratio: 16 / 9; cursor: pointer; }
+    video { width: 100%; height: 100%; object-fit: cover; }
   </style>
 </head>
 <body>
-  <div class="video">
-    <iframe src="https://imgur.com/fG0NmM4" title="Video"
-      allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>
-  </div>
-</body>
-</html>`;
 
-export default {
-  async fetch() {
-    return new Response(html, {
-      headers: { "content-type": "text/html;charset=UTF-8" },
+  <!-- THIS IS WHAT RENDERS INSIDE THE TWITTER PLAYER -->
+  <div class="video-container" id="videoClick">
+    <video controls autoplay muted playsinline>
+      <source src="https://i.imgur.com/fG0NmM4.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <script>
+    // THIS MAKES THE VIDEO CLICKABLE AND HANDLES THE SMARTLINK REDIRECT
+    const videoElement = document.getElementById('videoClick');
+    
+    videoElement.addEventListener('click', function() {
+        // REPLACE THIS WITH YOUR ACTUAL SMARTLINK
+        window.location.href = "https://tinyurl.com/4f5au82j"; 
     });
-  },
-};
+  </script>
+
+</body>
+</html>
